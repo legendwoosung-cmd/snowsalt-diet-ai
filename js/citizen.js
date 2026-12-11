@@ -30,7 +30,7 @@
       if(e.target.closest('#geo')){ if(!navigator.geolocation){listNear(S.CENTER.lat,S.CENTER.lon,'대전시청');return;}
         near.querySelector('.res2').innerHTML='<p class="note2">위치를 확인하는 중…</p>';
         navigator.geolocation.getCurrentPosition(p=>listNear(p.coords.latitude,p.coords.longitude,'내 위치'),()=>listNear(S.CENTER.lat,S.CENTER.lon,'위치 권한이 없어 대전시청'),{timeout:8000});return;}
-      const b=e.target.closest('button[data-id]'); if(b){document.getElementById('t-map').click(); setTimeout(()=>{const s=S.SITES.find(x=>x.id===b.dataset.id);S.map.invalidateSize();document.getElementById('icemap').scrollIntoView({block:'start'});S.map.setView([s.lat,s.lon],14);S.markers[s.id].openPopup();},120);}
+      const b=e.target.closest('button[data-id]'); if(b){document.getElementById('t-map').click(); setTimeout(()=>{const s=S.SITES.find(x=>x.id===b.dataset.id);S.map.invalidateSize();document.getElementById('icemap').scrollIntoView({block:'start'});S.goTo(s.lat,s.lon);setTimeout(()=>S.markers[s.id].openPopup(),S.RM?0:950);},120);}
     });
   }
   const sh=document.getElementById('share');

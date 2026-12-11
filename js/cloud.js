@@ -7,7 +7,7 @@
   window.addEventListener('forecast',()=>{
     const R=S.results; let n=0;
     S.SITES.forEach(s=>{const r=R[s.id],m=S.markers[s.id]; if(!r||!m) return;
-      if(S.cloudWarn(r.v)){n++; m.setStyle({color:getComputedStyle(document.body).color,weight:3.5});}});
+      if(S.cloudWarn(r.v)){n++; const c=getComputedStyle(document.body).color; setTimeout(()=>m.setStyle({color:c,weight:3.5}),S.RM?0:1700);}});
     S.cloudCount=n;
   });
   window.addEventListener('adminrendered',()=>{

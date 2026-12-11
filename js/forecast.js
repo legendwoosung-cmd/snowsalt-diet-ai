@@ -31,8 +31,9 @@
       const hc=arr[arr.length-1].hourly,vc=S.features(hc,S.idx(hc,D));
       S.results=out; S.center=vc?{v:vc,p:S.prob(vc)}:null; S.decision=D;
       V.forEach(v=>v.step(3,'살포량 결정 중')); await new Promise(r=>setTimeout(r,300));
+      const km=(a,b)=>Math.hypot((a.lat-b.lat)*111,(a.lon-b.lon)*89);
       S.SITES.forEach(s=>{const r=out[s.id],m=S.markers[s.id]; if(!r||!m) return;
-        m.setStyle({fillColor:S.colorOf(r.p),radius:5+r.q*0.32,color:'#ffffff'});});
+        S.reveal(m,{fillColor:S.colorOf(r.p),color:'#ffffff',weight:2,dashArray:s.precise?null:'3 3'},5+r.q*0.32,Math.min(1400,km(s,S.CENTER)*85));});
       const N=Object.keys(out).length;
       msg.textContent=`${D} 21시 결정 · 다음날 00~08시 결빙 예측 (Open-Meteo 예보, ${N}곳 계산)`;
       window.dispatchEvent(new CustomEvent('forecast',{detail:out}));
