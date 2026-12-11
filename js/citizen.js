@@ -13,7 +13,7 @@
     if(warn) tips.push(`밤사이 구름이 걷히는 곳이 ${warn}곳 있어요. 예보보다 더 미끄러울 수 있어요.`);
     if(c.v.minRoad<=0) tips.push(`노면은 ${String(c.v.minAt).padStart(2,'0')}시 무렵 가장 차가울 것으로 보여요(추정 ${c.v.minRoad.toFixed(1)}℃).`);
     tips.push('제설제가 뿌려진 길을 달린 뒤에는 차 하부에 염분이 남아요. 아래 \'하부 세차 추천\'을 확인하세요.');
-    box.innerHTML=`<div class="big" style="border-color:${col}"><span>내일 아침 대전 도로 결빙 위험</span><b style="color:${col}">${lv}</b><small>대전시청 기준 결빙 확률 ${S.pct(c.p)} · 21시 ${c.v.t21.toFixed(1)}℃ · 위험 50% 이상 지점 ${hi}곳</small></div>
+    box.innerHTML=`<div class="big" style="border-color:${col}"><span>내일 아침 대전 도로 결빙 확률</span><b style="color:${col}">${S.pct(c.p)}<small style="display:inline;margin-left:8px;font-size:20px;color:${col}">${lv}</small></b><small>대전시청 기준, 전날 21시 ${c.v.t21.toFixed(1)}℃</small><small>관리 지점 82곳 중 ${hi}곳이 50% 이상</small></div>
       <ul class="tips">${tips.map(t=>`<li>${t}</li>`).join('')}</ul>`;
   }
   const km=(a,b,c,d)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b);const h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));};

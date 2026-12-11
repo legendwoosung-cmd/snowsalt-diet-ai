@@ -163,7 +163,7 @@ table.rank tbody tr{cursor:pointer}table.rank tbody tr:hover,table.rank tbody tr
 .nl button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;min-height:52px}
 .nl b{display:block;font-weight:600}.nl small{color:var(--sub);font-size:14px}
 .nl em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:999px;color:#0e1526;white-space:nowrap}
-#share{background:var(--night);color:var(--ice);border-color:var(--night)}
+#share{background:var(--salt);color:#fff;border-color:var(--salt);font-weight:600}
 .days{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.days span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--sub);min-width:40px}
 .days i{width:16px;height:16px;border-radius:50%;background:var(--line)}.days .on i{background:var(--salt)}
 .mlegend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--sub);margin-top:10px}
@@ -200,10 +200,10 @@ table.rank tbody tr{cursor:pointer}table.rank tbody tr:hover,table.rank tbody tr
   <div class="vms" data-vms="citizen"><div class="face" aria-hidden="true"><div class="l1">예보 받는 중</div><div class="l2">잠시만 기다려 주세요</div></div>
     <div class="bar"><ol class="steps"><li>예보 받기</li><li>82곳 결빙 확률 계산</li><li>살포량 결정</li></ol><span class="stamp"></span><div class="pages"></div><button type="button" class="retry">다시 불러오기</button></div>
     <p class="sr sr-only" role="status"></p></div>
-  <h2>시민용: 내일 아침 길과 내 차 지키기</h2>
-  <p class="sub">같은 예보와 AI 계산을 시민이 바로 쓸 수 있게 바꿨습니다. 출근길 결빙 위험, 내 주변 결빙 관리 지점, 제설제 때문에 생기는 차량 하부 부식을 줄이는 세차 시기를 알려 줍니다.</p>
+  <h2>내일 아침 길과 내 차 지키기</h2>
+  <p class="sub">관리자 화면과 같은 예보·AI 계산으로 출근길 결빙, 내 주변 위험 지점, 제설제 부식을 줄이는 세차 시기를 알려 드려요.</p>
   <div class="cgrid">
-    <div class="panel"><h3 style="margin:0 0 10px">출근길 결빙 안내</h3><div id="commute"><div class="skel" style="min-height:120px"></div><div class="skel" style="min-height:90px;margin-top:12px"></div></div>
+    <div class="panel"><h3 style="margin:0 0 12px">출근길 결빙 안내</h3><div id="commute"><div class="skel" style="min-height:120px"></div><div class="skel" style="min-height:90px;margin-top:12px"></div></div>
       <p style="margin:14px 0 0"><button type="button" id="share">가족·친구에게 공유</button></p></div>
     <div class="panel"><h3 style="margin:0 0 10px">내 주변 결빙 관리 지점</h3><div id="near"></div></div>
   </div>
