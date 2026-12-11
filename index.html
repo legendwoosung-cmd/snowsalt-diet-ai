@@ -88,6 +88,16 @@ table.rank small{color:var(--sub)}table.rank td.memo{font-size:12.5px;color:var(
 table.rank tbody tr{cursor:pointer}table.rank tbody tr:hover,table.rank tbody tr:focus-visible{background:color-mix(in srgb,var(--salt) 10%,transparent);outline:none}
 .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
 .warn{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--salt) 14%,transparent);border-left:4px solid #8f3410;font-size:14px;line-height:1.5}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.big{border-left:6px solid;padding:6px 0 6px 14px;margin-bottom:12px}.big span{display:block;font-size:14px;color:var(--sub)}
+.big b{display:block;font-size:clamp(36px,6vw,52px);line-height:1.1}.big small{color:var(--sub);font-size:13.5px}
+.tips{margin:0;padding-left:1.2em}.tips li{margin:6px 0;font-size:15px}
+.nl{list-style:none;margin:8px 0 0;padding:0}.nl li{margin:0 0 6px}
+.nl button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;min-height:52px}
+.nl b{display:block;font-weight:500}.nl small{color:var(--sub);font-size:12.5px}
+.nl em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:999px;color:#0e1526;white-space:nowrap}
+#share{background:var(--night);color:var(--ice);border-color:var(--night)}
 .mlegend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--sub);margin-top:10px}
 .mlegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px #8792a8}
 </style>
@@ -115,7 +125,15 @@ table.rank tbody tr{cursor:pointer}table.rank tbody tr:hover,table.rank tbody tr
   <p class="sub">결빙 확률이 높은 순서. 줄을 누르면 지도에서 위치를 보여 줍니다. 자동염수분사장치는 확률 30% 이상이면 가동을 권장합니다(평가 데이터에서 총비용이 가장 낮았던 기준값).</p>
   <div id="rank"></div>
 </div></section></div>
-<div role="tabpanel" id="p-citizen" aria-labelledby="t-citizen" hidden><section class="band"><div class="wrap"><p class="sub">시민 화면 준비 중</p></div></section></div>
+<div role="tabpanel" id="p-citizen" aria-labelledby="t-citizen" hidden><section class="band"><div class="wrap">
+  <h2>시민용: 내일 아침 길과 내 차 지키기</h2>
+  <p class="sub">같은 예보와 AI 계산을 시민이 바로 쓸 수 있게 바꿨습니다. 출근길 결빙 위험, 내 주변 결빙 관리 지점, 제설제 때문에 생기는 차량 하부 부식을 줄이는 세차 시기를 알려 줍니다.</p>
+  <div class="cgrid">
+    <div class="panel"><h3 style="margin:0 0 10px">출근길 결빙 안내</h3><div id="commute"><p class="note2">예보를 불러오는 중…</p></div>
+      <p style="margin:14px 0 0"><button type="button" id="share">가족·친구에게 공유</button></p></div>
+    <div class="panel"><h3 style="margin:0 0 10px">내 주변 결빙 관리 지점</h3><div id="near"></div></div>
+  </div>
+</div></section></div>
 <div role="tabpanel" id="p-principle" aria-labelledby="t-principle" hidden>
 
 <section class="band hero"><div class="wrap">
@@ -174,6 +192,7 @@ table.rank tbody tr{cursor:pointer}table.rank tbody tr:hover,table.rank tbody tr
 <script src="js/map.js"></script>
 <script src="js/cloud.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/citizen.js"></script>
 <script src="js/forecast.js"></script>
 <script src="js/principle.js"></script>
 </body>
