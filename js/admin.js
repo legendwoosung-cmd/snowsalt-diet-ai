@@ -7,8 +7,14 @@
     if(s.group==='B') t.push(r.p>=ON?'자동염수분사 <b>가동 권장</b>':'자동염수분사 대기');
     if(s.type==='bridge') t.push('교량: 아래로도 열을 잃어 일반 도로보다 먼저 얼 수 있음');
     return t.length?'<br>'+t.join('<br>'):'';};
+  // 목록에는 짧은 표시만, 자세한 설명은 지도 말풍선에
+  S.tags=(s,r)=>{const t=[];
+    if(S.cloudWarn&&S.cloudWarn(r.v)) t.push(['tg-w','구름 갬 경고']);
+    if(s.group==='B') t.push(r.p>=ON?['tg-on','자동분사 가동']:['','자동분사 대기']);
+    if(s.type==='bridge') t.push(['','교량: 먼저 얼 수 있음']);
+    return t;};
   const side=document.getElementById('side'), wrap=document.getElementById('rank');
-  let filter='all';
+  let filter='all', expanded=false;
   function render(){
     const R=S.results||{}; const list=S.SITES.filter(s=>R[s.id]);
     const hi=list.filter(s=>R[s.id].p>=0.5).length, sprayOn=list.filter(s=>s.group==='B'&&R[s.id].p>=ON).length, B=list.filter(s=>s.group==='B').length;
@@ -24,17 +30,26 @@
       ${c?`<p class="note2">대전시청 기준: 21시 ${c.v.t21.toFixed(1)}℃, 결빙 확률 ${S.pct(c.p)}, 노면 최저 ${c.v.minRoad.toFixed(1)}℃(다음날 ${String(c.v.minAt).padStart(2,'0')}시 무렵, 추정)</p>`:''}
       <div id="cloudBox"></div>`;
     const rows=list.filter(s=>filter==='all'||s.group===filter).sort((a,b)=>R[b.id].p-R[a.id].p);
-    wrap.innerHTML=`<div class="filt" role="group" aria-label="표 거르기">${[['all','전체'],['A','결빙취약구간'],['B','자동염수분사장치']].map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${filter===f[0]}">${f[1]}</button>`).join('')}</div>
-      <div class="tscroll"><table class="rank"><thead><tr><th>순위</th><th>지점</th><th>유형</th><th>결빙 확률</th><th>권장 g/m²</th><th>관행</th><th>메모</th></tr></thead><tbody>`+
-      rows.map((s,i)=>{const r=R[s.id];return `<tr data-id="${s.id}" tabindex="0"><td>${i+1}</td><td>${s.name}<br><small>${S.GROUP_KO[s.group]}${s.precise?'':' · 근사 위치'}</small></td><td>${S.TYPE_KO[s.type]}</td>
-        <td><span class="sw" style="background:${S.colorOf(r.p)}"></span>${S.pct(r.p)}</td><td class="hl">${r.q.toFixed(1)}</td><td>${r.rule}</td><td class="memo">${S.notes(s,r).replace(/^<br>/,'').replace(/<br>/g,' · ')}</td></tr>`;}).join('')+'</tbody></table></div>';
+    const shown=expanded?rows:rows.slice(0,10);
+    wrap.innerHTML=`<div class="filt" role="group" aria-label="목록 거르기">${[['all','전체'],['A','결빙취약구간'],['B','자동염수분사장치']].map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${filter===f[0]}">${f[1]}</button>`).join('')}</div>
+      <div class="rk-head" aria-hidden="true"><span>순위</span><span>지점</span><span>유형</span><span>결빙 확률</span><span>권장</span><span>관행</span><span>표시</span></div>
+      <ol class="rk">`+shown.map((s,i)=>{const r=R[s.id],tags=S.tags(s,r);
+        return `<li><button type="button" data-id="${s.id}" aria-label="${i+1}위 ${s.name}, 결빙 확률 ${S.pct(r.p)}, 권장 ${r.q.toFixed(1)}그램, 지도에서 보기">
+          <span class="rn">${i+1}</span>
+          <span class="nm"><b>${s.name}</b><small>${S.GROUP_KO[s.group]}${s.precise?'':', 근사 위치'}</small></span>
+          <span class="ty">${S.TYPE_KO[s.type]}</span>
+          <span class="pb"><em>${S.pct(r.p)}</em><i><i style="width:${(r.p*100).toFixed(0)}%;background:${S.colorOf(r.p)}"></i></i></span>
+          <span class="qq"><b>${r.q.toFixed(1)}</b><small>g/m²</small></span>
+          <span class="ru"><small class="m">관행 </small>${r.rule}<small> g</small></span>
+          <span class="mm">${tags.map(t=>`<span class="tg ${t[0]}">${t[1]}</span>`).join('')}</span></button></li>`;}).join('')+`</ol>
+      ${rows.length>10?`<button type="button" class="more" aria-expanded="${expanded}">${expanded?'상위 10곳만 보기':`나머지 ${rows.length-10}곳 더 보기`}</button>`:''}`;
     S.countUp&&S.countUp(side);
     window.dispatchEvent(new CustomEvent('adminrendered'));
   }
   wrap&&wrap.addEventListener('click',e=>{
-    const f=e.target.closest('button[data-f]'); if(f){filter=f.dataset.f;render();return;}
-    const tr=e.target.closest('tr[data-id]'); if(tr) focusSite(tr.dataset.id);});
-  wrap&&wrap.addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]'); if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();focusSite(tr.dataset.id);}});
+    const f=e.target.closest('button[data-f]'); if(f){filter=f.dataset.f;expanded=false;render();return;}
+    if(e.target.closest('.more')){expanded=!expanded;render();return;}
+    const b=e.target.closest('button[data-id]'); if(b) focusSite(b.dataset.id);});
   function focusSite(id){const s=S.SITES.find(x=>x.id===id),m=S.markers[id]; if(!s||!m) return;
     document.getElementById('icemap').scrollIntoView({behavior:'smooth',block:'center'}); S.goTo(s.lat,s.lon); setTimeout(()=>m.openPopup(),S.RM?0:950);}
   S.renderAdmin=render;
