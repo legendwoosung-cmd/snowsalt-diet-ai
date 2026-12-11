@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>제설제 다이어트 AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 /* VOICE: 도로관리 상황실의 야간 결정 화면 — 차분하고 정확하게
@@ -13,10 +13,14 @@
    PICTURE: 확률→살포량 곡선 위에서 오늘 밤 점이 움직이는 계산기
    COLOUR and TYPE: 밤도로 남색 바탕, 얼음 흰색, 제설제 주황 한 가지 강조 / Noto Sans KR
    LAYOUT: 첫 화면 = 입력(왼쪽)·결과와 곡선(오른쪽), 아래 2025년 12월 재현과 검증 표 */
-:root{color-scheme:light dark;--bg:light-dark(#f6f8fc,#0b1120);--panel:light-dark(#ffffff,#131c33);--ink:light-dark(#0e1526,#e9eef8);--sub:light-dark(#566079,#9aa6c2);--line:light-dark(#dfe4ee,#26314d);--night:#0e1a3a;--ice:#e9f1ff;--salt:#f47230;--blue:#257de0;--grey:light-dark(#a3abbd,#5d6885)}
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef2f8,#0a1224);--panel:light-dark(#ffffff,#131d35);--ink:light-dark(#121a2b,#eef2fb);--sub:light-dark(#455069,#b4c0da);
+  --line:light-dark(#d5dce8,#2a3756);--night:#0f1a36;--ice:#eaf2ff;--salt:#f26a21;--led:#ffb21e;--blue:#2a78d6;--grey:light-dark(#9aa3b6,#66728f);
+  --hi:light-dark(#a33c0d,#ff9a5c);--mid:light-dark(#c4501a,#ffb27f);--ok:light-dark(#2a78d6,#8cc2ff);--calm:light-dark(#455069,#b4c0da);
+  --r-lg:18px;--r-md:12px;--shadow:0 1px 2px rgba(15,26,54,.06),0 8px 24px -12px rgba(15,26,54,.18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 .hero{background:var(--night);color:var(--ice)}
@@ -45,7 +49,8 @@ input[type=range]{width:100%;accent-color:var(--salt);height:28px}
 .note{font-size:13px;color:#9fb0d6;margin:8px 0 0}
 h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--sub);margin:0 0 18px;max-width:70ch}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(16px,2.2vw,24px);box-shadow:var(--shadow)}
+h3{font-size:19px;line-height:1.3}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--sub);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
@@ -59,67 +64,76 @@ th{font-weight:500;color:var(--sub)}
 .bars .t{height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
 .bars .t.g{background:var(--grey)}
 .bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-footer{color:var(--sub);font-size:13px}
+footer{color:var(--sub);font-size:14px;line-height:1.7}footer p{max-width:90ch}
 @media(max-width:600px){.row{grid-template-columns:7.5em minmax(0,1fr) 3.8em}.res b{font-size:24px}}
 @media(prefers-reduced-motion:no-preference){#dot{transition:cx .25s,cy .25s}}
 
-.top{background:var(--night);color:var(--ice);padding:22px max(5vw,16px) 0}
-.top h1{font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
-.top p{margin:0 0 14px;color:#b9c6e4;max-width:70ch;font-size:15px}
-.tabs{display:flex;gap:4px;flex-wrap:wrap}
-.tabs button{border-radius:10px 10px 0 0;border:0;background:#14234a;color:#b9c6e4;min-height:44px;padding:8px 18px;font-weight:500}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.top{background:var(--night);color:var(--ice);padding:18px max(5vw,16px) 14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{flex:none}
+.top h1{font-size:clamp(20px,2.6vw,26px);line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
+.top p{margin:4px 0 0;color:#c3cfea;font-size:15px;max-width:60ch}
+.tabbar{position:sticky;top:0;z-index:1100;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(8px);padding:8px max(5vw,16px);border-bottom:1px solid #22325c}
+.tabs{display:flex;gap:6px;max-width:1180px;margin:0 auto;background:#162449;border-radius:14px;padding:4px;width:fit-content}
+.tabs button{border:0;border-radius:10px;background:transparent;color:#c3cfea;min-height:44px;padding:6px 16px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.tabs button svg{opacity:.8}
+.tabs button[aria-selected=true]{background:var(--ice);color:var(--night)}
+.tabs button[aria-selected=true] svg{opacity:1}
+@media(max-width:520px){.tabs{width:100%}.tabs button{flex:1;justify-content:center;padding:6px 8px}.tabs .lg{display:none}}
 [role=tabpanel][hidden]{display:none}
 .mapgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
 @media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
-#map{height:min(68vh,620px);min-height:380px;border-radius:14px;border:1px solid var(--line);z-index:0}
-.leaflet-popup-content{font:14px/1.5 "Noto Sans KR",system-ui,sans-serif;color:#0e1526}
+#icemap{height:min(68vh,620px);min-height:380px;border-radius:var(--r-lg);border:1px solid var(--line);z-index:0}
+.leaflet-popup-content{font:15px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);margin:14px 16px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.leaflet-container a.leaflet-popup-close-button{color:var(--sub)}
+@media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:brightness(.72) contrast(1.08) saturate(.55)}}
 .kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
 .kpi div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .kpi b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}.kpi b small{font-size:14px;font-weight:500;color:var(--sub);margin-left:2px}
-.kpi span{font-size:12.5px;color:var(--sub)}
-.note2{font-size:14px;color:var(--sub);margin:8px 0 0}.note2 b{color:var(--ink)}
+.kpi span{font-size:14px;line-height:1.4;color:var(--sub);display:block}
+.note2{font-size:15px;color:var(--sub);margin:10px 0 0}.note2 b{color:var(--ink)}
 .filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .filt button{color:var(--ink);border-color:var(--line)}.filt button[aria-pressed=true]{background:var(--night);color:var(--ice);border-color:var(--night)}
 .tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 table.rank{font-size:14px;min-width:760px}table.rank td,table.rank th{padding:8px 10px;vertical-align:top}
 table.rank td:nth-child(2),table.rank th:nth-child(2),table.rank td:nth-child(3),table.rank th:nth-child(3),table.rank td.memo,table.rank th:last-child{text-align:left}
-table.rank small{color:var(--sub)}table.rank td.memo{font-size:12.5px;color:var(--sub);max-width:22em}
+table.rank small{color:var(--sub)}table.rank td.memo{font-size:14px;color:var(--sub);max-width:22em}
 table.rank tbody tr{cursor:pointer}table.rank tbody tr:hover,table.rank tbody tr:focus-visible{background:color-mix(in srgb,var(--salt) 10%,transparent);outline:none}
 .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
-.warn{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--salt) 14%,transparent);border-left:4px solid #8f3410;font-size:14px;line-height:1.5}
+.warn{margin-top:12px;padding:12px 14px;border-radius:var(--r-md);background:color-mix(in srgb,var(--salt) 13%,transparent);border-left:4px solid var(--hi);font-size:15px;line-height:1.6}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .big{border-left:6px solid;padding:6px 0 6px 14px;margin-bottom:12px}.big span{display:block;font-size:14px;color:var(--sub)}
-.big b{display:block;font-size:clamp(36px,6vw,52px);line-height:1.1}.big small{color:var(--sub);font-size:13.5px}
+.big b{display:block;font-size:clamp(36px,6vw,52px);line-height:1.15}.big small{color:var(--sub);font-size:15px;display:block;margin-top:2px}
 .tips{margin:0;padding-left:1.2em}.tips li{margin:6px 0;font-size:15px}
 .nl{list-style:none;margin:8px 0 0;padding:0}.nl li{margin:0 0 6px}
 .nl button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;min-height:52px}
-.nl b{display:block;font-weight:500}.nl small{color:var(--sub);font-size:12.5px}
+.nl b{display:block;font-weight:600}.nl small{color:var(--sub);font-size:14px}
 .nl em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:999px;color:#0e1526;white-space:nowrap}
 #share{background:var(--night);color:var(--ice);border-color:var(--night)}
-.days{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.days span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--sub);min-width:40px}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.days span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--sub);min-width:40px}
 .days i{width:16px;height:16px;border-radius:50%;background:var(--line)}.days .on i{background:var(--salt)}
 .mlegend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--sub);margin-top:10px}
 .mlegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px #8792a8}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <h1>제설제 다이어트 AI — 오늘 밤 대전, 어디에 얼마나 뿌릴까?</h1>
-  <p>대전 10겨울 기상자료로 학습한 결빙 예측 AI가 대전시 결빙취약구간·자동염수분사장치 지점마다 오늘 밤 결빙 확률과 최적 제설제 살포량을 계산합니다.</p>
-  <nav class="tabs" role="tablist" aria-label="화면 선택">
-    <button role="tab" id="t-map" aria-controls="p-map" aria-selected="true">지도 · 관리자</button>
-    <button role="tab" id="t-citizen" aria-controls="p-citizen" aria-selected="false">시민</button>
-    <button role="tab" id="t-principle" aria-controls="p-principle" aria-selected="false">원리</button>
-  </nav>
+<header class="top"><div class="wrap brand">
+  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#162449" stroke="#2c3f74"/><g stroke="#eaf2ff" stroke-width="2.2" stroke-linecap="round"><path d="M20 9v22M10.5 14.5l19 11M10.5 25.5l19-11"/><path d="M17 11.5l3 2.5 3-2.5M17 28.5l3-2.5 3 2.5"/></g><circle cx="31" cy="31" r="4" fill="#f26a21"/></svg>
+  <div><h1>제설제 다이어트 AI</h1><p>대전 결빙 관리 지점 82곳, 오늘 밤 어디에 얼마나 뿌릴지 계산해요</p></div>
 </div></header>
+<div class="tabbar"><nav class="tabs" role="tablist" aria-label="화면 선택">
+  <button role="tab" id="t-map" aria-controls="p-map" aria-selected="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>지도<span class="lg">·관리자</span></span></button>
+  <button role="tab" id="t-citizen" aria-controls="p-citizen" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/></svg>시민</button>
+  <button role="tab" id="t-principle" aria-controls="p-principle" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20c4-1 6-6 8-10s4-6 8-6"/><path d="M4 4v16h16"/></svg>원리</button>
+</nav></div>
 <main>
 <div role="tabpanel" id="p-map" aria-labelledby="t-map"><section class="band"><div class="wrap">
   <h2>오늘 밤 지점별 결빙 위험과 권장 살포량</h2>
   <p class="sub" id="mapMsg">대전시 결빙취약구간 30곳 · 자동염수분사장치 51곳 · 기타 1곳</p>
   <div class="mapgrid">
-    <div><div id="map" role="region" aria-label="대전 결빙 위험 지도"></div>
+    <div><div id="icemap" role="region" aria-label="대전 결빙 위험 지도"></div>
       <div class="mlegend" id="mlegend"><span><i style="background:#8792a8"></i>지점</span><span><i style="background:#8792a8;box-shadow:0 0 0 1px #8792a8;border-style:dashed"></i>점선 테두리 = 동 중심 근사 위치</span></div></div>
     <div class="panel" id="side"><p class="sub" style="margin:0">예보를 불러오면 요약이 나타납니다.</p></div>
   </div>

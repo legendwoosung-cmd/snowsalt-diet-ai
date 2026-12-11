@@ -2,7 +2,7 @@
 (function(S){
   const box=document.getElementById('commute'), near=document.getElementById('near');
   const GU=[['유성구',36.3622,127.3561],['서구',36.3554,127.3838],['중구',36.3256,127.4213],['동구',36.3120,127.4548],['대덕구',36.3466,127.4156]];
-  function level(p){return p>=0.7?['높음','#8f3410']:p>=0.4?['주의','#c9521b']:p>=0.05?['낮음','#566079']:['매우 낮음','#566079'];}
+  function level(p){return p>=0.7?['높음','var(--hi)']:p>=0.4?['주의','var(--mid)']:p>=0.05?['낮음','var(--calm)']:['매우 낮음','var(--calm)'];}
   function commute(){
     const c=S.center; if(!c||!box) return;
     const R=S.results, list=S.SITES.filter(s=>R[s.id]);
@@ -30,7 +30,7 @@
       if(e.target.closest('#geo')){ if(!navigator.geolocation){listNear(S.CENTER.lat,S.CENTER.lon,'대전시청');return;}
         near.querySelector('.res2').innerHTML='<p class="note2">위치를 확인하는 중…</p>';
         navigator.geolocation.getCurrentPosition(p=>listNear(p.coords.latitude,p.coords.longitude,'내 위치'),()=>listNear(S.CENTER.lat,S.CENTER.lon,'위치 권한이 없어 대전시청'),{timeout:8000});return;}
-      const b=e.target.closest('button[data-id]'); if(b){document.getElementById('t-map').click(); setTimeout(()=>{const s=S.SITES.find(x=>x.id===b.dataset.id);S.map.invalidateSize();document.getElementById('map').scrollIntoView({block:'start'});S.map.setView([s.lat,s.lon],14);S.markers[s.id].openPopup();},120);}
+      const b=e.target.closest('button[data-id]'); if(b){document.getElementById('t-map').click(); setTimeout(()=>{const s=S.SITES.find(x=>x.id===b.dataset.id);S.map.invalidateSize();document.getElementById('icemap').scrollIntoView({block:'start'});S.map.setView([s.lat,s.lon],14);S.markers[s.id].openPopup();},120);}
     });
   }
   const sh=document.getElementById('share');

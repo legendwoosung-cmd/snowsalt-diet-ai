@@ -35,7 +35,7 @@
     const tr=e.target.closest('tr[data-id]'); if(tr) focusSite(tr.dataset.id);});
   wrap&&wrap.addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]'); if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();focusSite(tr.dataset.id);}});
   function focusSite(id){const s=S.SITES.find(x=>x.id===id),m=S.markers[id]; if(!s||!m) return;
-    document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'}); S.map.setView([s.lat,s.lon],14); m.openPopup();}
+    document.getElementById('icemap').scrollIntoView({behavior:'smooth',block:'center'}); S.map.setView([s.lat,s.lon],14); m.openPopup();}
   S.renderAdmin=render;
   window.addEventListener('forecast',render);
 })(window.SS);

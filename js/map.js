@@ -1,6 +1,6 @@
 /* 지도: 오픈스트리트맵 + Leaflet. 지점 82곳 표시 */
 (function(S){
-  const el=document.getElementById('map'); if(!el||!window.L) return;
+  const el=document.getElementById('icemap'); if(!el||!window.L) return;
   const map=L.map(el,{scrollWheelZoom:false}).setView([36.345,127.39],window.innerWidth<700?11:12);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자'}).addTo(map);
   S.map=map; S.markers={};

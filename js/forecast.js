@@ -8,8 +8,8 @@
   const pct=p=>Math.round(p*100)+'%';
   S.pct=pct;
   S.popup=s=>{const r=S.results&&S.results[s.id];
-    let h=`<b>${s.name}</b><br>${S.GROUP_KO[s.group]} · ${S.TYPE_KO[s.type]}<br><span style="color:#566079">${s.addr}${s.precise?'':' (동 중심 근사 위치)'}</span>`;
-    if(r) h+=`<hr style="border:0;border-top:1px solid #dfe4ee;margin:6px 0">결빙 확률 <b>${pct(r.p)}</b> · 권장 <b style="color:#c9521b">${r.q.toFixed(1)} g/m²</b><br>관행 규칙 ${r.rule} g/m² · 21시 ${r.v.t21.toFixed(1)}℃ · 밤 최저 노면(추정) ${r.v.minRoad.toFixed(1)}℃`;
+    let h=`<b>${s.name}</b><br>${S.GROUP_KO[s.group]} · ${S.TYPE_KO[s.type]}<br><span style="color:var(--sub)">${s.addr}${s.precise?'':' (동 중심 근사 위치)'}</span>`;
+    if(r) h+=`<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">결빙 확률 <b>${pct(r.p)}</b> · 권장 <b style="color:var(--mid)">${r.q.toFixed(1)} g/m²</b><br>관행 규칙 ${r.rule} g/m² · 21시 ${r.v.t21.toFixed(1)}℃ · 밤 최저 노면(추정) ${r.v.minRoad.toFixed(1)}℃`;
     if(r&&S.notes) h+=S.notes(s,r);
     return h;};
   async function load(){
@@ -35,6 +35,6 @@
   }
   // 범례
   const lg=document.getElementById('mlegend');
-  if(lg) lg.innerHTML='<span style="width:100%;color:var(--ink)">결빙 확률(색) · 원이 클수록 권장 살포량이 많음</span>'+BINS.map(b=>`<span><i style="background:${b[1]}"></i>${b[2]}</span>`).join('')+'<span><i style="background:#c5cbd6;border-style:dashed"></i>점선 테두리 = 동 중심 근사 위치</span><span><i style="background:#f47230;border-color:#0e1a3a;border-width:3px"></i>굵은 남색 테두리 = 구름 갬 경고</span>';
+  if(lg) lg.innerHTML='<span style="width:100%;color:var(--ink)">결빙 확률(색) · 원이 클수록 권장 살포량이 많음</span>'+BINS.map(b=>`<span><i style="background:${b[1]}"></i>${b[2]}</span>`).join('')+'<span><i style="background:#c5cbd6;border-style:dashed"></i>점선 테두리 = 동 중심 근사 위치</span><span><i style="background:#f47230;border-color:var(--ink);border-width:3px"></i>굵은 테두리 = 구름 갬 경고</span>';
   S.reload=load; load();
 })(window.SS);

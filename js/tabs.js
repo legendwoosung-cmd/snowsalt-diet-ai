@@ -7,5 +7,5 @@
     window.dispatchEvent(new CustomEvent('tabshown',{detail:id}));
   }
   tabs.forEach(t=>t.addEventListener('click',()=>show(t.id,true)));
-  const h=location.hash.slice(1); if(h&&document.getElementById('t-'+h)) show('t-'+h,false);
+  const h=location.hash.slice(1); if(h&&document.getElementById('t-'+h))show('t-'+h,false);
 })();
