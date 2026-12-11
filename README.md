@@ -3,5 +3,24 @@
 대전 겨울밤 도로 결빙 확률을 전날 21시 날씨로 예측하고(로지스틱 회귀), 기대손실을 미분해 최적 제설제 살포량을 계산하는 웹페이지입니다.
 
 - 페이지: https://legendwoosung-cmd.github.io/snowsalt-diet-ai/
-- 데이터: Open-Meteo Historical Weather / Forecast API (ERA5, CC BY 4.0)
 - 대전대신고 2학년 인공지능 수학 영역 1 탐구
+
+## 화면
+- **지도 · 관리자**: 대전시 결빙취약구간·자동염수분사장치 82곳의 오늘 밤 결빙 확률과 권장 살포량, 살포 우선순위 표, 자동염수분사 가동 권장(p ≥ 0.3), 구름 갬 경고
+- **시민**: 출근길 결빙 안내, 내 주변 결빙 관리 지점, 최근 7일 염분 노출 추정과 하부 세차 추천일
+- **원리**: 결빙 확률 → 최적 살포량 계산기, 2025년 12월 재현, 검증 지표
+
+## 파일
+| 파일 | 역할 |
+|---|---|
+| `js/model.js` | 모델 가중치·표준화 값, 특징 계산, q* = 20 + ln p / k |
+| `js/sites.js` | 정보공개청구로 받은 지점 82곳과 좌표 |
+| `js/map.js`, `js/forecast.js` | 지도와 지점별 예보 계산 |
+| `js/admin.js`, `js/cloud.js` | 우선순위 표, 구름 갬 경고 |
+| `js/citizen.js`, `js/carwash.js` | 시민 화면 |
+| `js/principle.js` | 원리 탭 계산기 |
+
+## 데이터
+- Open-Meteo Historical Weather / Forecast API (ERA5, CC BY 4.0)
+- 대전광역시 정보공개청구 결정통지(접수번호 18208392)
+- 지도: © OpenStreetMap 기여자 (Nominatim으로 좌표 검색, 34곳은 동 중심 근사 위치)
