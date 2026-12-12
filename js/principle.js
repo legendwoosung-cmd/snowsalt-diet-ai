@@ -56,5 +56,8 @@ async function loadLive(){
 }
 $("liveBtn").addEventListener("click",loadLive);
 const ro=new ResizeObserver(()=>{update();drawMonth();});ro.observe(cv);ro.observe(ms);
-update();drawMonth();loadLive();
+update();drawMonth();
+// 오늘 밤 예보는 이 탭을 처음 열 때 받음(첫 화면 로딩을 가볍게, 예보 서버 요청 줄이기)
+let live=false;const goLive=()=>{if(!live){live=true;loadLive();}};
+if(!$("p-principle").hidden) goLive(); else window.addEventListener("tabshown",e=>{if(e.detail==="t-principle")goLive();});
 }

@@ -35,5 +35,7 @@
         <p class="note2">참고용 추정입니다. 실제 살포 여부는 대전시 제설 작업 기록이 없어(정보공개청구 결과 '정보부존재') AI 확률로 대신 추정했습니다.</p>`;
     }catch(e){el.innerHTML='<p class="note2">예보를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';console.warn(e);}
   }
-  load();
+  // 시민 탭을 처음 열 때 받음(첫 화면 로딩을 가볍게, 예보 서버 요청 줄이기)
+  let started=false; const go=()=>{if(!started){started=true;load();}};
+  if(!document.getElementById('p-citizen').hidden) go(); else window.addEventListener('tabshown',e=>{if(e.detail==='t-citizen') go();});
 })(window.SS);
