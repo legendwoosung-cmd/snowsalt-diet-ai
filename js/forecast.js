@@ -19,6 +19,7 @@
       +'&hourly='+S.HOURLY+'&past_days=1&forecast_days=2&timezone=Asia%2FSeoul';
     msg.textContent='오늘 밤 예보를 불러오는 중…';
     const V=Object.values(S.vms||{}); V.forEach(v=>v.step(1,'예보 받는 중'));
+    window.dispatchEvent(new Event('forecastload'));
     try{
       const res=await fetch(url);
       if(res.status===429) throw new Error('예보 서버 하루 이용 한도 초과');
@@ -39,8 +40,13 @@
       window.dispatchEvent(new CustomEvent('forecast',{detail:out}));
       S.vmsResult&&S.vmsResult();
     }catch(e){ msg.textContent='예보를 받지 못해 지점 위치만 보여 줍니다. 인터넷 연결을 확인하고 다시 불러오세요.'; console.warn(e);
-      V.forEach(v=>v.fail(/한도/.test(e.message)?'내일 다시 시도':'연결 확인 후 다시 시도')); }
+      const limit=/한도/.test(e.message);
+      V.forEach(v=>v.fail(limit?'내일 다시 시도':'연결 확인 후 다시 시도'));
+      window.dispatchEvent(new CustomEvent('forecastfail',{detail:{limit}})); }
   }
+  // 예보를 받지 못했을 때 각 칸에 보여 줄 안내(무엇이 안 됐는지 + 다음 행동)
+  S.failBox=(limit,what)=>`<div class="state" role="alert"><b>예보를 받지 못했어요</b><p>${limit?'예보 서버의 하루 이용 한도를 넘었어요. 내일 다시 열면 정상으로 계산돼요.':'인터넷 연결을 확인한 뒤 다시 불러오세요.'} ${what||''}</p>${limit?'':'<button type="button" class="reload">다시 불러오기</button>'}</div>`;
+  document.addEventListener('click',e=>{if(e.target.closest('.reload')) load();});
   // 범례
   const lg=document.getElementById('mlegend');
   if(lg) lg.innerHTML='<span style="width:100%;color:var(--ink)">결빙 확률(색) · 원이 클수록 권장 살포량이 많음</span>'+BINS.map(b=>`<span><i style="background:${b[1]}"></i>${b[2]}</span>`).join('')+'<span><i style="background:#c5cbd6;border-style:dashed"></i>점선 테두리 = 동 중심 근사 위치</span><span><i style="background:#f47230;border-color:var(--ink);border-width:3px"></i>굵은 테두리 = 구름 갬 경고</span>';

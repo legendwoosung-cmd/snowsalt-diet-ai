@@ -38,4 +38,7 @@
     const url=location.href.split('#')[0]+'#citizen';
     try{ if(navigator.share) await navigator.share({title:'제설제 다이어트 AI',text:t,url}); else {await navigator.clipboard.writeText(t+' '+url); sh.textContent='링크를 복사했어요';} }catch(e){}});
   window.addEventListener('forecast',commute);
+  const SKEL=box?box.innerHTML:'';
+  window.addEventListener('forecastfail',e=>{if(box) box.innerHTML=S.failBox(e.detail.limit);});
+  window.addEventListener('forecastload',()=>{if(box&&box.querySelector('.state')) box.innerHTML=SKEL;});
 })(window.SS);

@@ -54,4 +54,10 @@
     document.getElementById('icemap').scrollIntoView({behavior:'smooth',block:'center'}); S.goTo(s.lat,s.lon); setTimeout(()=>m.openPopup(),S.RM?0:950);}
   S.renderAdmin=render;
   window.addEventListener('forecast',render);
+  // 예보 실패: 자리 표시(반짝이는 막대)를 멈추고 이유와 다시 불러오기를 보여 줌
+  const SKEL=side?side.innerHTML:'';
+  window.addEventListener('forecastfail',e=>{
+    side.innerHTML=`<h3 style="margin:0 0 10px;font-size:18px">오늘 밤 요약</h3>`+S.failBox(e.detail.limit,'지도에는 지점 위치만 표시돼요.');
+    wrap.innerHTML=`<p class="note2">예보를 받으면 결빙 확률이 높은 순서로 82곳을 보여 줘요.</p>`;});
+  window.addEventListener('forecastload',()=>{if(side.querySelector('.state')) side.innerHTML=SKEL;});
 })(window.SS);
