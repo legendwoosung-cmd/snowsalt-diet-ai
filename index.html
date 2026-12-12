@@ -78,7 +78,14 @@ th{font-weight:500;color:var(--sub)}
 .bars .t{height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
 .bars .t.g{background:var(--grey)}
 .bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-footer{color:var(--sub);font-size:14px;line-height:1.7}footer p{max-width:90ch}
+footer{color:var(--sub);font-size:14px;line-height:1.7}
+.foot{padding-top:28px;border-top:1px solid var(--line);margin-top:8px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.foot h2{font-size:15px;line-height:1.4;color:var(--ink);margin:0 0 6px}
+.foot ul{margin:0;padding-left:1.1em}.foot li{margin:4px 0}
+.fbot{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.fbot a{color:var(--ink);display:inline-block;padding:8px 0;text-underline-offset:3px}
 @media(max-width:600px){.row{grid-template-columns:7.5em minmax(0,1fr) 3.8em}.res b{font-size:24px}}
 @media(prefers-reduced-motion:no-preference){#dot{transition:cx .25s,cy .25s}}
 
@@ -279,10 +286,20 @@ table.rank tbody tr{cursor:pointer}table.rank tbody tr:hover,table.rank tbody tr
 
 </div>
 </main>
-<footer class="band" style="padding-top:0"><div class="wrap">
-  <p><b>데이터</b> 학습: Open-Meteo Historical Weather API(ERA5 재분석), 대전 격자(36.38°N, 127.31°E), 2016-11-01~2026-03-31 시간자료(1,212밤). 오늘 밤 계산: Open-Meteo Forecast API(지점별 좌표). 지점 목록: 대전광역시 정보공개청구(접수번호 18208392) 결정통지 — 결빙취약구간 30곳, 자동염수분사장치 51곳, 기타 1곳. 지도: © OpenStreetMap 기여자, 좌표 검색은 Nominatim.</p>
-  <p><b>한계</b> 82곳 중 34곳은 이름으로 위치를 찾지 못해 동 중심 근사 위치(점선 테두리)입니다. 모델은 대전 한 격자의 자료로 학습했고 지점별 예보에 같은 식을 적용했으며, 교량·지하차도 같은 구조 차이는 계산에 넣지 않고 안내 문구로만 표시합니다. 노면온도는 '기온 − 2.0×(1−운량)' 추정식, 제설제 효과(표준량 20 g/m²에서 위험 95% 제거)와 비용 비율은 가정값입니다. 염분 노출·세차 추천은 참고용 추정입니다.</p>
-  <p>대전대신고등학교 2학년 인공지능 수학 영역 1 탐구 · <a href="https://github.com/legendwoosung-cmd/snowsalt-diet-ai" style="color:inherit">코드 보기</a></p>
+<footer class="band foot"><div class="wrap">
+  <div class="fgrid">
+    <section><h2>데이터와 출처</h2><ul>
+      <li>학습: Open-Meteo Historical Weather API(ERA5 재분석), 대전 격자(36.38°N, 127.31°E), 2016-11-01~2026-03-31 시간자료(1,212밤)</li>
+      <li>오늘 밤 계산: Open-Meteo Forecast API(지점별 좌표)</li>
+      <li>지점 목록: 대전광역시 정보공개청구(접수번호 18208392) 결정통지 — 결빙취약구간 30곳, 자동염수분사장치 51곳, 기타 1곳</li>
+      <li>지도: © OpenStreetMap 기여자, 좌표 검색은 Nominatim</li></ul></section>
+    <section><h2>알아 둘 한계</h2><ul>
+      <li>82곳 중 34곳은 이름으로 위치를 찾지 못해 동 중심 근사 위치(점선 테두리)입니다.</li>
+      <li>모델은 대전 한 격자의 자료로 학습했고 지점별 예보에 같은 식을 적용했습니다. 교량·지하차도 같은 구조 차이는 계산에 넣지 않고 안내 문구로만 표시합니다.</li>
+      <li>노면온도는 '기온 − 2.0×(1−운량)' 추정식, 제설제 효과(표준량 20 g/m²에서 위험 95% 제거)와 비용 비율은 가정값입니다.</li>
+      <li>염분 노출·세차 추천은 참고용 추정입니다.</li></ul></section>
+  </div>
+  <p class="fbot">대전대신고등학교 2학년 인공지능 수학 영역 1 탐구 · <a href="https://github.com/legendwoosung-cmd/snowsalt-diet-ai">코드 보기(GitHub)</a></p>
 </div></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
